@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [2.8.3] - 2026-12-04
+
 ### Fixed
 
 - Syntax errors in the JSON examples of the README (missing commas and closing braces).
