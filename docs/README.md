@@ -241,21 +241,6 @@ The `conditions` prop does not rely on any automatic grammar to define the desir
 
 Lastly, the `matchType` prop decides the necessary number of valid conditions for the layout rendering.
 
-### Where conditions are evaluated
-
-The place where a condition is evaluated depends on the block:
-
-| Block | Evaluated | Behavior |
-| - | - | - |
-| `condition-layout.product` | On the server (SSR) | Only the matching branch (`Then` or `Else`) is sent in the HTML. Unlike hiding a block with CSS, the other branch never reaches the page. |
-| `condition-layout.binding` | On the server (SSR) | Same as above. |
-| `condition-layout.category` | On the server (SSR) | Same as above. |
-| `condition-layout.telemarketing` | In the browser | During SSR, `impersonable` is evaluated as `false`, so the server sends the branch for users who are not being impersonated. After the page loads, if the impersonation is active, the page switches to the other branch. |
-
-The following `subject` values of `condition-layout.product` depend on the SKU selected by the user: `selectedItemId`, `isProductAvailable`, `sellerId`, `hasBestPrice`, `hasMoreSellersThan`, and `areAllVariationsSelected`. They are evaluated on the server using the initial SKU of the page and evaluated again in the browser when the user selects a different SKU. All other `subject` values of `condition-layout.product` are evaluated on the server.
-
->ℹ️ Outside a product context, `condition-layout.product` doesn't render any branch.
-
 ## Customization
 
 The Condition Layout merely establishes a logic to render other blocks. Therefore, the app does not have its own CSS handles for customization.
